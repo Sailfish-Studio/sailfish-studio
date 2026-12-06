@@ -32,15 +32,53 @@ tools/
 
 ## 开发
 
+编辑器有两条构建链：**Vite + Bun（默认，快）** 与 **webpack（发布兼容）**。
+
 ```bash
+# Vite + Bun：日常开发
+bun install
+bun run dev:vite       # Vite dev server，http://localhost:8601
+bun run build:vite     # 生产构建，约 2-3s，产物在 apps/editor/dist
+
+# webpack：兼容发布链
 pnpm install
-pnpm dev            # 启动编辑器开发服务器
-pnpm build          # 构建全部包与四个应用
-pnpm typecheck      # 对 .ts/.tsx 做类型检查
+pnpm dev               # webpack-dev-server
+pnpm build:app         # 只构建 storage + editor（18s）
+pnpm build             # 全部包与四个应用（92s）
+pnpm typecheck         # 对 .ts/.tsx 做类型检查
 ```
 
-`pnpm build` 串联编辑器、桌面端、导出器与文档站。桌面端的 `electron:package:dir`
-需要 Electron 二进制，不在默认构建链里。
+`pnpm build:app` 只跑 `storage` 与 `editor` 两个包。其余包（`vm` `blocks` `paint` `render`
+`audio` `i18n` `svg` `parser` `fonts`）的 `browser` 字段指向 `src/`，webpack 优先读它，
+所以由 editor 的 babel 直接编译源码，无需预构建。`storage` 的 `browser` 指向产物，
+是唯一必须先构建的包。
+
+### Vite 兼容层
+
+上游代码假设 webpack 4 的运行时与 loader 生态，Vite 侧用 `apps/editor/vite-plugins/`
+下的 6 个插件补齐，不改任何业务源码（同一份源码仍能被 webpack 构建）：
+
+| 插件 | 解决的问题 |
+|---|---|
+| `webpack-loader-compat` | 10 处 inline loader（`raw` / `url` / `base64` / `arraybuffer` / `css` / `ify` / `tw-recolor`） |
+| `json-import` | Vite 8 dev 侧没有 JSON 插件，`.json` 被当 JS 解析报 500 |
+| `umd-default-export` | 246 个 react-intl UMD locale 文件没有 ESM 导出 |
+| `css-modules-compat` | 171 处 `import styles from './x.css'`，上游开的是 CSS Modules + camelCase |
+| `cjs-named-exports` | `brand.js`、vm 内部 CJS 深引用、`.cjs` 的 hex URL |
+| `sync-require` | `app-state-hoc` 的条件 require、addon 生成文件里的 lazy-require |
+
+另外 `vite.config.mjs` 显式处理了 webpack 自动注入但 Vite 没有的全局（`process` /
+`global` / `__webpack_public_path__`）、Node 内置模块 polyfill（`events`），以及
+45 个预打包依赖（漏列会在浏览器加载时触发二次预打包，已发出的请求全部 504）。
+
+### 已知限制
+
+- iframe 沙箱（`tw-load-script-as-plain-text`）依赖 webpack childCompiler，Vite 侧
+  退化为「读源码原文」，`srcdoc` 注入会失败。unsandboxed 模式与内置扩展不受影响。
+- Vite 产物与 webpack 产物的 CSS 类名 hash 不同（各自独立算法），功能等价但字节不一致。
+- webpack 构建缓存方面：项目跑在 webpack 4.47，`cache: {type:'filesystem'}` 是 webpack 5
+  API，会被静默忽略。实际生效的是 babel-loader 的 `cacheDirectory`，把单包热构建从
+  38s 压到 22s。
 
 ## 与上游的关系
 

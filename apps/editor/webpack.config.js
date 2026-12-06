@@ -49,6 +49,13 @@ const CACHE_EPOCH = 'pentapod';
 
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
+    // @why 这里刻意没有 cache 字段：本项目跑的是 webpack 4.47，`type: 'filesystem'` 是
+    // webpack 5 的 API，写在这里会被静默忽略 —— 实测冷构建与热构建耗时完全一致（38s vs 38s），
+    // 缓存目录里只出现 terser 自己的条目。webpack 4 唯一能跨进程复用的是 babel-loader 的
+    // cacheDirectory，已经在 module.rules 里开启。
+    // @constraint 想拿到模块图级别的持久缓存只能升 webpack 5，那是独立工程：
+    // loader 链（css-loader 1→3+、style-loader 0.23→3+、postcss-loader 3→8+）与全部
+    // plugin 都要迁移，收益是二次构建接近秒级。
     devtool: process.env.SOURCEMAP || (process.env.NODE_ENV === 'production' ? false : 'cheap-module-source-map'),
     devServer: {
         contentBase: path.resolve(__dirname, 'build'),
@@ -112,6 +119,20 @@ const base = {
                 // Explicitly disable babelrc so we don't catch various config
                 // in much lower dependencies.
                 babelrc: false,
+                // @why webpack 4 没有 filesystem cache，babel 的磁盘缓存是这条链上唯一
+                // 能跨进程复用的东西。2567 个模块每次全量重译是 38s 里的大头。
+                // @constraint cacheIdentifier 必须把 babel 配置纳入指纹：babel-loader 8
+                // 的默认 identifier 只有 loader / @babel/core 版本号，改 plugins 或
+                // presets 不会让缓存失效，会静默沿用改之前的产物。这里用配置文件自身的
+                // mtime 兜底 —— babel options 就写在本文件里，任何改动都让缓存整体失效。
+                // @side-effect 命中缓存时 react-intl 插件不执行，translations/messages/
+                // 不会刷新。那是给翻译平台用的中间产物，不参与运行时。
+                cacheDirectory: true,
+                cacheIdentifier: [
+                    process.env.NODE_ENV,
+                    process.env.BUILD_MODE || 'playground',
+                    fs.statSync(__filename).mtimeMs
+                ].join(':'),
                 plugins: [
                     ['react-intl', {
                         messagesDir: './translations/messages/'
@@ -341,4 +362,6 @@ const libraryConfig = defaultsDeep({}, base, {
 libraryConfig.output.filename = 'js/[name].js';
 libraryConfig.output.chunkFilename = 'js/[name].js';
 
+// @why 两个导出配置产物形状完全不同，缓存必须分开。webpack 4 不吃 cache.name，
+// 这里靠 module.rules 里 cacheIdentifier 的 BUILD_MODE 段区分。
 module.exports = process.env.BUILD_MODE === 'dist' ? [libraryConfig] : [playgroundConfig];

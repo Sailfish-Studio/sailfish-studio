@@ -9,8 +9,12 @@
   },
   "scripts": {
     "build": "pnpm -r --workspace-concurrency=1 run build",
+    "build:app": "pnpm -r --workspace-concurrency=1 --filter @sailfish/storage --filter @sailfish/editor run build",
     "build:editor": "pnpm --filter @sailfish/editor run build",
     "dev": "pnpm --filter @sailfish/editor run start",
+    "dev:vite": "cd apps/editor && bun run dev:vite",
+    "build:vite": "cd apps/editor && bun run build:vite",
+    "preview:vite": "cd apps/editor && bun run preview:vite",
     "watch": "pnpm --filter @sailfish/editor run watch",
     "typecheck": "pnpm -r --if-present run typecheck",
     "lint": "pnpm -r --if-present run test:lint",
