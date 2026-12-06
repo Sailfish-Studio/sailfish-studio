@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+release/
+.cache/
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo
+
+# @why editor 的构建产物目录与源码同级，必须显式忽略，否则一次构建就会污染工作区状态。
+apps/editor/build/
+apps/editor/dist/
+apps/desktop/dist/
+apps/packager/dist/

@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    // We handle emitting ourselves
+    "noEmit": true,
+    // We use stripTypeScriptTypes to build the extensions that get released so enforce not using features that
+    // would generate code.
+    "erasableSyntaxOnly": true,
+    "paths": {
+      // See https://github.com/turboWarp/types#using-from-npm
+      "@sailfish/vm": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/render": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/svg": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/fonts": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/storage": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/audio": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/parser": ["../node_modules/@sailfish/types/index.d.ts"],
+      "@sailfish/blocks": ["../node_modules/@sailfish/types/index.d.ts"]
+    }
+  }
+}

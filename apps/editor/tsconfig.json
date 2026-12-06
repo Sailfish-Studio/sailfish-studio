@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": "src"
+  },
+  // @why 只收集 .ts/.tsx。老的 .js/.jsx 不参与检查（但会被 allowJs 推导签名），
+  // 所以「迁移一个文件」的动作 = 改扩展名 + 补类型，类型覆盖率自然增长。
+  // 这样既不会一次性爆出历史错误，也不会出现「tsconfig 写了但没生效」的假象。
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist", "build", "test"]
+}
