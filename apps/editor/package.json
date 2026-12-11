@@ -11,11 +11,18 @@
   },
   "main": "./dist/js/index.js",
   "scripts": {
-    "build": "npm run clean && cross-env NODE_ENV=production webpack --colors --bail && npm run build:dist",
+    "build": "vite build",
+    "dev": "vite",
+    "start": "vite",
+    "preview": "vite preview",
+    "watch": "vite",
     "dev:vite": "vite",
     "build:vite": "vite build",
     "preview:vite": "vite preview",
+    "build:webpack": "npm run clean && cross-env NODE_ENV=production webpack --colors --bail && npm run build:dist",
     "build:dist": "cross-env BUILD_MODE=dist NODE_ENV=production webpack --colors --bail",
+    "start:webpack": "webpack-dev-server",
+    "watch:webpack": "webpack --colors --watch",
     "typecheck": "tsc -p . --noEmit",
     "clean": "rimraf ./build && mkdirp build && rimraf ./dist && mkdirp dist",
     "deploy": "touch build/.nojekyll && gh-pages -t -d build -m \"[skip ci] Build for $(git log --pretty=format:%H -n1)\"",
@@ -23,11 +30,9 @@
     "prune": "./prune-gh-pages.sh",
     "i18n:push": "tx-push-src scratch-editor interface translations/en.json",
     "i18n:src": "rimraf ./translations/messages/src && babel src > tmp.js && rimraf tmp.js && build-i18n-src ./translations/messages/src ./translations/",
-    "start": "webpack-dev-server",
     "test": "npm run test:lint && npm run test:unit",
     "test:lint": "eslint . --ext .js,.jsx",
-    "test:unit": "node --import ./test/register-hooks.mjs --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.mjs\"",
-    "watch": "webpack --colors --watch"
+    "test:unit": "node --import ./test/register-hooks.mjs --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/**/*.test.mjs\""
   },
   "config": {
     "commitizen": {

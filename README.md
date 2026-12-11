@@ -32,26 +32,31 @@ tools/
 
 ## 开发
 
-编辑器有两条构建链：**Vite + Bun（默认，快）** 与 **webpack（发布兼容）**。
+**Vite + Bun 是唯一默认构建链。** webpack 已降级为显式 legacy 入口，仅供沙箱
+childCompiler 场景与对照验证使用，日常开发、生产构建都不经过它。
 
 ```bash
-# Vite + Bun：日常开发
 bun install
-bun run dev:vite       # Vite dev server，http://localhost:8601
-bun run build:vite     # 生产构建，约 2-3s，产物在 apps/editor/dist
-
-# webpack：兼容发布链
-pnpm install
-pnpm dev               # webpack-dev-server
-pnpm build:app         # 只构建 storage + editor（18s）
-pnpm build             # 全部包与四个应用（92s）
+bun run dev            # Vite dev server，http://localhost:8601
+bun run build          # 生产构建，约 2-3s，产物在 apps/editor/dist
+bun run build:all      # 全部包与四个应用（各包仍用自己的构建器）
 pnpm typecheck         # 对 .ts/.tsx 做类型检查
 ```
 
-`pnpm build:app` 只跑 `storage` 与 `editor` 两个包。其余包（`vm` `blocks` `paint` `render`
-`audio` `i18n` `svg` `parser` `fonts`）的 `browser` 字段指向 `src/`，webpack 优先读它，
-所以由 editor 的 babel 直接编译源码，无需预构建。`storage` 的 `browser` 指向产物，
-是唯一必须先构建的包。
+`bun run build` 会先构建 `storage` 再构建 editor。其余包（`vm` `blocks` `paint`
+`render` `audio` `i18n` `svg` `parser` `fonts`）的 `browser` 字段指向 `src/`，
+由 editor 的构建链直接编译源码，无需预构建。`storage` 的 `browser` 指向产物，
+是唯一必须先构建的包——它仍是 webpack 构建（短，仅产库文件，不走编辑器那条 92s 的链）。
+
+### legacy webpack（保留，非默认）
+
+```bash
+bun run dev:webpack    # webpack-dev-server
+bun run build:webpack  # webpack 生产构建（约 92s）
+bun run watch:webpack  # webpack --watch
+```
+
+三个入口都以 `:webpack` 显式后缀标记，默认脚本里没有任何一个指向 webpack。
 
 ### Vite 兼容层
 
