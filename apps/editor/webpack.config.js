@@ -156,15 +156,13 @@ const base = {
                     camelCase: true
                 }
             }, {
+                // @why postcss-loader 4 把 plugins 移进 postcssOptions（顶层 plugins 已废弃并
+                // 触发 schema 校验失败）；升到 4 是为了让 webpack 链复用 Vite 侧那套
+                // PostCSS 8 插件，否则 postcss-import@16 会在 loader3 的 PostCSS 7 下拒绝启动。
                 loader: 'postcss-loader',
                 options: {
-                    ident: 'postcss',
-                    plugins: function () {
-                        return [
-                            postcssImport,
-                            postcssVars,
-                            autoprefixer
-                        ];
+                    postcssOptions: {
+                        plugins: [postcssImport, postcssVars, autoprefixer]
                     }
                 }
             }]

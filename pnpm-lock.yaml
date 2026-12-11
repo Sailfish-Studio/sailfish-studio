@@ -254,8 +254,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       postcss-loader:
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^4.3.0
+        version: 4.3.0(postcss@8.5.34)(webpack@4.47.0)
       prop-types:
         specifier: ^15.5.10
         version: 15.8.1
@@ -609,7 +609,7 @@ importers:
         version: 1.65.1
       webpack:
         specifier: 5.112.2
-        version: 5.112.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack-cli@6.0.1)
+        version: 5.112.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack-cli@6.0.1)
       webpack-cli:
         specifier: 6.0.1
         version: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@6.1.0)(webpack@5.112.2)
@@ -23716,19 +23716,6 @@ snapshots:
       sharp: 0.35.6(@types/node@22.20.7)
       uglify-js: 3.19.3
 
-  minimizer-webpack-plugin@5.14.1(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack@5.112.2):
-    dependencies:
-      jest-worker: 27.5.1
-      schema-utils: 4.8.6(webpack@5.112.2)
-      terser: 5.51.4
-      webpack: 5.112.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack-cli@6.0.1)
-    optionalDependencies:
-      clean-css: 4.2.4
-      html-minifier-terser: 5.1.1
-      postcss: 8.5.34
-      sharp: 0.35.6(@types/node@22.20.7)
-      uglify-js: 3.19.3
-
   minipass-collect@1.0.2:
     dependencies:
       minipass: 3.3.6
@@ -27889,45 +27876,6 @@ snapshots:
       graceful-fs: 4.2.12
       mime-db: 1.54.0
       minimizer-webpack-plugin: 5.14.1(clean-css@4.2.4)(html-minifier-terser@5.1.1)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack@5.112.2)
-      schema-utils: 4.8.6(webpack@5.112.2)
-      tapable: 2.3.4
-      watchpack: 2.6.4
-      webpack-sources: 3.7.1
-    optionalDependencies:
-      webpack-cli: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@6.1.0)(webpack@5.112.2)
-    transitivePeerDependencies:
-      - '@minify-html/node'
-      - '@napi-rs/image'
-      - '@swc/core'
-      - '@swc/css'
-      - '@swc/html'
-      - clean-css
-      - cssnano
-      - csso
-      - esbuild
-      - html-minifier-terser
-      - imagemin
-      - lightningcss
-      - postcss
-      - sharp
-      - svgo
-      - uglify-js
-
-  webpack@5.112.2(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack-cli@6.0.1):
-    dependencies:
-      '@types/estree': 1.0.11
-      '@types/json-schema': 7.0.15
-      '@webassemblyjs/ast': 1.14.1
-      '@webassemblyjs/wasm-edit': 1.14.1
-      '@webassemblyjs/wasm-parser': 1.14.1
-      browserslist: 4.29.6
-      chrome-trace-event: 1.0.4
-      enhanced-resolve: 5.27.2
-      es-module-lexer: 2.3.2
-      events: 3.3.0
-      graceful-fs: 4.2.12
-      mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.14.1(clean-css@4.2.4)(html-minifier-terser@5.1.1)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.7))(uglify-js@3.19.3)(webpack@5.112.2)
       schema-utils: 4.8.6(webpack@5.112.2)
       tapable: 2.3.4
       watchpack: 2.6.4
