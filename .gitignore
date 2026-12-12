@@ -10,6 +10,3 @@ bun.lock
 # 兄弟仓与编辑器都是独立 git 仓库（一项目一仓），不由根仓跟踪
 packages/
 sailfish-editor/
-
-# 组织根 Pages 仓（独立 git 仓库）
-org-pages/
