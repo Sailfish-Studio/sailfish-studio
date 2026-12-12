@@ -1,9 +1,0 @@
-{
-  "name": "sailfish-studio-workspace",
-  "private": true,
-  "version": "0.0.0",
-  "workspaces": [
-    "sailfish-editor",
-    "packages/*"
-  ]
-}
