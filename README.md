@@ -9,7 +9,7 @@
 
 | 仓库 | 说明 |
 |---|---|
-| [sailfish-editor](https://github.com/Sailfish-Studio/sailfish-editor) | GUI：编辑器 + player + embed + fullscreen + addons 设置 + credits，6 个入口 |
+| [sailfish-gui](https://github.com/Sailfish-Studio/sailfish-gui) | GUI：编辑器 + player + embed + fullscreen + addons 设置 + credits，6 个入口 |
 | [sailfish-desktop](https://github.com/Sailfish-Studio/sailfish-desktop) | Electron 桌面端 |
 | [sailfish-packager](https://github.com/Sailfish-Studio/sailfish-packager) | 项目导出器：HTML / zip / 独立播放器 |
 | [sailfish-docs](https://github.com/Sailfish-Studio/sailfish-docs) | 文档站 |
@@ -62,8 +62,8 @@ parser → json, sb3fix, jszip
 ## 开发
 
 ```bash
-git clone https://github.com/Sailfish-Studio/sailfish-editor.git
-cd sailfish-editor
+git clone https://github.com/Sailfish-Studio/sailfish-gui.git
+cd sailfish-gui
 bun install
 PORT=8601 bun run dev
 ```
